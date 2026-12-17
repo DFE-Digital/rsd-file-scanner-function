@@ -239,6 +239,7 @@ Response from ClamAV:
 - Polling continues until job completion or timeout.  
 - Redis caching allows previously scanned files (same hash) to be skipped.  
 - Invalid messages are automatically moved to the dead-letter queue.  
+- `GET /api/health` (anonymous) returns `{ "status": "ok", "service": "file-scanner", "version": "…" }` for monitoring. It does not call Service Bus, Redis or ClamAV.  
 - The ClamAV API updates its virus definitions automatically on container start.  
 
 ---
